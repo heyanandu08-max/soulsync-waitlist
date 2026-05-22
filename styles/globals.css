@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --bg-grad: linear-gradient(180deg, rgba(246,241,232,1) 0%, rgba(237,226,210,1) 50%, rgba(213,192,170,1) 100%);
+}
+
+html,body,#__next{height:100%;}
+body{
+  @apply font-sans bg-ivory text-coffee antialiased;
+  background: var(--bg-grad);
+}
+
+.glass {
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  border: 1px solid rgba(255,255,255,0.35);
+}
+
+.soft-glow {
+  box-shadow: 0 8px 30px rgba(156,124,103,0.12), inset 0 1px 0 rgba(255,255,255,0.6);
+}
+
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 30%, rgba(255,220,200,0.9), rgba(255,200,170,0.5));
+  filter: blur(6px);
+  opacity: 0.7;
+  animation: float 12s linear infinite;
+}
+
+@keyframes float {
+  0%{transform: translateY(0) translateX(0);} 
+  50%{transform: translateY(-60px) translateX(20px);} 
+  100%{transform: translateY(0) translateX(0);} 
+}
+
+.orb {
+  width: 220px;
+  height: 220px;
+  border-radius:999px;
+  background: radial-gradient(circle at 30% 30%, rgba(255,228,210,0.95), rgba(220,190,170,0.9));
+  box-shadow: 0 40px 80px rgba(156,124,103,0.12), 0 8px 30px rgba(78,59,52,0.06);
+  backdrop-filter: blur(6px);
+}
